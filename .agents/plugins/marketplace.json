@@ -1,0 +1,20 @@
+{
+  "name": "proposal-engineering-local",
+  "interface": {
+    "displayName": "제안 AI Workflow (로컬 PoC)"
+  },
+  "plugins": [
+    {
+      "name": "proposal-engineering",
+      "source": {
+        "source": "local",
+        "path": "./plugins/proposal-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

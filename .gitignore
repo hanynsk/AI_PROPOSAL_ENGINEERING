@@ -1,0 +1,12 @@
+# PC 및 편집기 설정
+/.aws/
+/.codex/
+/.vscode/
+Thumbs.db
+
+# 로컬 인증 설정과 임시 파일
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
