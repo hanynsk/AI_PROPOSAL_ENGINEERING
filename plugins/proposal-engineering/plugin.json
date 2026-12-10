@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "proposal-engineering",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "제안 사업의 공식 원문 전사·요구사항 구조화 및 독립 원문 대조 QA를 수행하는 로컬 시험용 Plugin. 단일 PDF의 명시 범위를 대상으로 한다.",
   "extensions": {
     "com.openai": {
