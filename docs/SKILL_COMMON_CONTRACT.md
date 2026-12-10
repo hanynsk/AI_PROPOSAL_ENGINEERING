@@ -2,7 +2,7 @@
 
 - 작성일: 2026-12-09 / 개발 로드맵 04
 - 적용 대상: 단일 proposal-engineering Plugin의 7개 영역·15개 Skill. 공통 구조 설계 완료 기준이며 개별 실행계약의 구현/검증 완료를 의미하지 않는다.
-- 기준: [README.md](README.md) §3~5, [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md) C01~C15 및 업무별 규칙군, [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md), 현재 v0.1.1의 [공통 실행계약](plugins/proposal-engineering/references/common-contract.md) 및 [추출 Skill](plugins/proposal-engineering/skills/20-requirement-extraction/SKILL.md)과 그 references.
+- 기준: [README.md](../README.md) §3~5, [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md) C01~C15 및 업무별 규칙군, [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md), 현재 v0.1.1의 [공통 실행계약](../plugins/proposal-engineering/references/common-contract.md) 및 [추출 Skill](../plugins/proposal-engineering/skills/20-requirement-extraction/SKILL.md)과 그 references.
 - 본 문서는 정식 개발 단계의 개발 전용 계약 설계이다. 운영 시 공통 규칙은 Plugin의 references/common-contract.md, 상세 업무 규칙은 각 Skill의 references에서 단일 소유한다. 본 문서를 운영 패키지에 넣거나 매 실행 전수 로딩하지 않는다. G0~G3의 환경 검증 이력과 기존 구현은 기준선으로 보존하되 그 제한을 정식 목표로 고정하지 않는다. 06~09/G4~G5 및 개별 Skill 구현·검증 시 필요한 실제 업무 계약을 상세화·이관한다.
 
 ## 1. 공통 개발 규격 및 적용 수준

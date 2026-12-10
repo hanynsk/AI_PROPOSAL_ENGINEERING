@@ -1,7 +1,7 @@
 # 제안 AI Workflow v0.2 — Agent Skills 정식 개발
 
 - 작성일: 2026-12-07 / 개정안: 2026-12-08 / 문서 구조 최적화: 2026-12-10.
-- 상태: **정식 개발 단계**(2026-12-09 사용자 지시). 7개 영역·15개 Skill 목표, 실제 구현 1개. 현 설치 기준선 Plugin 0.1.1(Workflow v0.2와 별개). G0~G3 실행환경 검증 완료 이력, G4 기존 개선 이력 및 v03 별도 착수 대기 유지. 상세 현재 상태는 §8~8.0, 당시 증거는 DEVELOPMENT_HISTORY.md.
+- 상태: **정식 개발 단계**(2026-12-09 사용자 지시). 7개 영역·15개 Skill 목표, 실제 구현 1개. 현 설치 기준선 Plugin 0.1.1(Workflow v0.2와 별개). G0~G3 실행환경 검증 완료 이력, G4 기존 개선 이력 및 v03 별도 착수 대기 유지. 상세 현재 상태는 §8~8.0, 당시 증거는 `docs/DEVELOPMENT_HISTORY.md`.
 - 개발 저장소: AI_PROPOSAL_ENGINEERING / Plugin ID: proposal-engineering.
 
 ## 문서 탐색 및 정본 역할
@@ -10,15 +10,15 @@
 |---|---|---|
 | 개발 실행 지시·작업 경계 | [AGENTS.md](AGENTS.md) | 공통 행동/권한/조회 |
 | 전체 목적·원본 기준·Skill 분류·현황 | README.md(본 문서) | §1~3, §8~8.0 |
-| 공통 I/O·Namespace 상세·Gate·선택 조회 | [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md) | 관련 §1~8, 확정 대분류 표는 README §4.2 |
-| 원문 규칙 이관/소유권 | [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md) | 관련 규칙군, 근거·충돌 |
-| 패키지/릴리스/설치 및 경계 | [PLUGIN_DEPLOYMENT.md](PLUGIN_DEPLOYMENT.md) | 관련 계약 §1~7 |
-| 외부 후보/최적화 방법 | [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md) | 해당 업무/§4.1~4.2 |
-| 개발 순서/최적화 진행 상태 | [SKILL_DEVELOPMENT_PLAN.md](SKILL_DEVELOPMENT_PLAN.md) | §2.2·§3(필요 시 §1) |
-| 상세 결정·실행환경/검증 이력 | [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md) | 요청한 이력 절만; 당시 상태/증거 |
+| 공통 I/O·Namespace 상세·Gate·선택 조회 | [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md) | 관련 §1~8, 확정 대분류 표는 README §4.2 |
+| 원문 규칙 이관/소유권 | [WORKFLOW_RULE_MAPPING.md](docs/WORKFLOW_RULE_MAPPING.md) | 관련 규칙군, 근거·충돌 |
+| 패키지/릴리스/설치 및 경계 | [PLUGIN_DEPLOYMENT.md](docs/PLUGIN_DEPLOYMENT.md) | 관련 계약 §1~7 |
+| 외부 후보/최적화 방법 | [EXTERNAL_SKILL_REUSE.md](docs/EXTERNAL_SKILL_REUSE.md) | 해당 업무/§4.1~4.2 |
+| 개발 순서/최적화 진행 상태 | [SKILL_DEVELOPMENT_PLAN.md](docs/SKILL_DEVELOPMENT_PLAN.md) | §2.2·§3(필요 시 §1) |
+| 상세 결정·실행환경/검증 이력 | [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md) | 요청한 이력 절만; 당시 상태/증거 |
 | 실제 운영 계약·테스트 | `plugins/proposal-engineering/`, `tests/` | 호출된 모드/검증 범위만 |
 
-본 문서는 전체 구조와 상위 상태의 진입점이다. 상세 규격·검증 기록은 위 단일 소유 문서에 두고, 다른 문서에 이를 복제하지 않는다. 기존 절 번호 및 이동한 이력 절은 호환 탐색용으로 유지한다. 운영 호출에서 개발 문서를 전수 읽지 않는다.
+본 문서는 전체 구조와 상위 상태의 진입점이다. 개발 Root에는 README.md와 AGENTS.md를 유지하며 상세 설계·정책·검증 이력은 `docs/`의 단일 소유 문서에 둔다. 다른 문서에 이를 복제하지 않는다. 기존 절 번호 및 이동한 이력 절은 호환 탐색용으로 유지한다. 운영 호출에서 개발 문서를 전수 읽지 않는다.
 
 ## 1. 목적 및 개발경계
 
@@ -29,7 +29,7 @@ G0~G3에서 최초 요구사항 추출 Skill을 이용하여 Plugin 호출·규�
 
 ### 1.1 실제 환경 검증
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-1-1)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-1-1)의 해당 절(기록 당시 기준).
 
 ## 2. 기존 Workflow 분석과 이관 기준
 
@@ -97,12 +97,12 @@ G0~G3에서 최초 요구사항 추출 Skill을 이용하여 Plugin 호출·규�
 
 ### 2.4 현행 공통 Workflow 규칙 재분석 및 이관 매핑 (2026-12-09)
 
-로드맵 02의 설계 수준 분석을 완료했다. 실제 청정수소 정본 18개(사업 관리 8개·공통 규칙 10개)의 주요 공통 규정·실행/QA 계약·Current 및 관련 이력을 확인하고 72개 규칙군으로 분류했다. 상세 출처·소유권·이관 판단·충돌·후속 검증은 [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md)를 기준으로 참조한다. 계승 36, 통합 18, 후속검증 7, 프로젝트/환경 설정분리 6, 신규 체계로 대체/비이관 5개. 이는 규칙군 분류이며 원문의 문장·체크박스 전수 계수나 구현률이 아니다.
+로드맵 02의 설계 수준 분석을 완료했다. 실제 청정수소 정본 18개(사업 관리 8개·공통 규칙 10개)의 주요 공통 규정·실행/QA 계약·Current 및 관련 이력을 확인하고 72개 규칙군으로 분류했다. 상세 출처·소유권·이관 판단·충돌·후속 검증은 [WORKFLOW_RULE_MAPPING.md](docs/WORKFLOW_RULE_MAPPING.md)를 기준으로 참조한다. 계승 36, 통합 18, 후속검증 7, 프로젝트/환경 설정분리 6, 신규 체계로 대체/비이관 5개. 이는 규칙군 분류이며 원문의 문장·체크박스 전수 계수나 구현률이 아니다.
 
 - 7개 업무영역·15개 Skill과 승인된 번호체계 유지. 공통 규칙의 단일 소유권, 15개 업무 지원 범위·QA 및 인계 책임을 분리하며 기존 18개 파일 일괄 복제는 하지 않는다.
 - 기존 번호/경로·청정수소 공통400 및 디자인/발표 조건은 신규 공통 실행값으로 복제하지 않고 역할/프로젝트 설정으로 분리한다. 기존 정본과 과거 Ref는 불변이다. 052의 Visual Benchmark 구 참조(070→075), 020의 과거 Current Ref와 후속 정본 구분 등 실제 이관 충돌을 기록했다.
 - 기존 추출 구현의 원문 충실성·독립 QA·범위별 판정 계약을 계승한다. SEC 정식 전체 분류·전수 Visual Inventory·복수 Source/Child Set 및 전체 Formal QA는 정식 상세설계·구현·검증에서 필요한 범위를 구체화한다.
-- 로드맵 04에서 공통 I/O·상태·권한·Ref·Gate/인계 계약의 개발 설계를 완료했다(§4~5, [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md)). 02 분석과 04 설계는 G5 전체 규칙 이관 완료나 3차 품질검증(v03) 착수를 의미하지 않는다.
+- 로드맵 04에서 공통 I/O·상태·권한·Ref·Gate/인계 계약의 개발 설계를 완료했다(§4~5, [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md)). 02 분석과 04 설계는 G5 전체 규칙 이관 완료나 3차 품질검증(v03) 착수를 의미하지 않는다.
 
 ## 3. 전체 Skill 분류 및 역할 (정식 개발 목표, 구현 상태 §8)
 
@@ -158,11 +158,11 @@ G0~G3에서 최초 요구사항 추출 Skill을 이용하여 Plugin 호출·규�
 
 ## 4. Skill 간 공통 I/O 계약
 
-공통 입출력·근거/Ref·상태/Gate·쓰기·변경·피드백의 개발 설계 정본은 [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md) §1~8이다. 운영 실행계약은 Plugin의 공통/전용 references가 소유한다. 기존 MD 산출물과 PoC 최소 실행계약을 보존하고 새 DB/중복 대장/오케스트레이터 또는 미구현 Skill을 선행 강제하지 않는다. 아래 §4.2는 확정 Namespace의 탐색용 표를 유지한다.
+공통 입출력·근거/Ref·상태/Gate·쓰기·변경·피드백의 개발 설계 정본은 [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md) §1~8이다. 운영 실행계약은 Plugin의 공통/전용 references가 소유한다. 기존 MD 산출물과 PoC 최소 실행계약을 보존하고 새 DB/중복 대장/오케스트레이터 또는 미구현 Skill을 선행 강제하지 않는다. 아래 §4.2는 확정 Namespace의 탐색용 표를 유지한다.
 
 ### 4.1 데이터 상태 및 인계 통제
 
-상태축·필수 QA·범위별 인계는 [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md) §4·§7을 따른다. EXTRACT-time REVIEW와 현재 Formal QA를 분리하고, 전체 BLOCK과 하위 PASS를 독립 유지한다. 20-requirement-analysis의 확정 분석은 해당 필수 추출 QA 축의 현재 PASS 및 정확한 Ref가 전제이다. PoC PASS를 정식 Formal QA/사업 인계로 승격하지 않는다. Human Decision Gate와 Compliance는 별도 축이다.
+상태축·필수 QA·범위별 인계는 [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md) §4·§7을 따른다. EXTRACT-time REVIEW와 현재 Formal QA를 분리하고, 전체 BLOCK과 하위 PASS를 독립 유지한다. 20-requirement-analysis의 확정 분석은 해당 필수 추출 QA 축의 현재 PASS 및 정확한 Ref가 전제이다. PoC PASS를 정식 Formal QA/사업 인계로 승격하지 않는다. Human Decision Gate와 Compliance는 별도 축이다.
 
 ### 4.2 공통 산출물 Namespace — Skill 업무 분류 연계
 
@@ -206,22 +206,22 @@ G0~G3에서 최초 요구사항 추출 Skill을 이용하여 Plugin 호출·규�
 
 #### 4.2.3 번호 할당·참조·호환 원칙
 
-상세 번호 할당·논리/물리 식별·Current·근거 권위는 [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md) §3.2~3.3, 변경/Archive·QA 증거 보존은 §7을 따른다. 신규 기본 RFP 201/202 예약번호, 0xx 고정 역할, Family/Source/Topic·역할별 논리 Ref, 복수/미존재 Current 보류, 기존 번호/원본/당시 Physical Ref 불변 원칙을 유지한다. 물리번호로 업무 실행·판정을 분기하지 않고 기존 번호와 신규 체계는 읽기 전용 역할 매핑한다. 다중 Source 및 대량 번호·참조 충돌 검증은 G5와 개별 구현 대상이다. 기존 업무의 공통400 예외를 신규 공통 규칙으로 강제하지 않는다.
+상세 번호 할당·논리/물리 식별·Current·근거 권위는 [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md) §3.2~3.3, 변경/Archive·QA 증거 보존은 §7을 따른다. 신규 기본 RFP 201/202 예약번호, 0xx 고정 역할, Family/Source/Topic·역할별 논리 Ref, 복수/미존재 Current 보류, 기존 번호/원본/당시 Physical Ref 불변 원칙을 유지한다. 물리번호로 업무 실행·판정을 분기하지 않고 기존 번호와 신규 체계는 읽기 전용 역할 매핑한다. 다중 Source 및 대량 번호·참조 충돌 검증은 G5와 개별 구현 대상이다. 기존 업무의 공통400 예외를 신규 공통 규칙으로 강제하지 않는다.
 
 ## 5. 공통 Skill 작성 및 검증 규격 (04 개발 설계 기준)
 
-작성 규격의 정본은 [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md) §1·§8, 배포/정적·실행 검증은 [PLUGIN_DEPLOYMENT.md](PLUGIN_DEPLOYMENT.md) §5, 효율 검증은 공통계약 §7과 [SKILL_DEVELOPMENT_PLAN.md](SKILL_DEVELOPMENT_PLAN.md) §2이다. UTF-8/YAML name·description/책임·입출력·Gate를 SKILL.md에 두고 필요한 references·assets·scripts만 선택 로딩한다. 온전한 업무 계약·실제 호출/회귀·운영 인계 검증은 해당 개발 단계에서 수행하며 기존 18개 규칙의 문서 단위 복제나 불필요한 도구 선생성을 하지 않는다.
+작성 규격의 정본은 [SKILL_COMMON_CONTRACT.md](docs/SKILL_COMMON_CONTRACT.md) §1·§8, 배포/정적·실행 검증은 [PLUGIN_DEPLOYMENT.md](docs/PLUGIN_DEPLOYMENT.md) §5, 효율 검증은 공통계약 §7과 [SKILL_DEVELOPMENT_PLAN.md](docs/SKILL_DEVELOPMENT_PLAN.md) §2이다. UTF-8/YAML name·description/책임·입출력·Gate를 SKILL.md에 두고 필요한 references·assets·scripts만 선택 로딩한다. 온전한 업무 계약·실제 호출/회귀·운영 인계 검증은 해당 개발 단계에서 수행하며 기존 18개 규칙의 문서 단위 복제나 불필요한 도구 선생성을 하지 않는다.
 
 ### 5.1 외부 Agent Skill 재사용 및 개선 검토 (2026-12-09)
 
-외부 Skill·도구 후보, 15개 Skill별 재사용 매핑, 라이선스·보안 및 최적화 전문 Skill 교차 검증은 [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md) §3~7(최적화 §4.1~4.2), 개발 행동 기준은 [AGENTS.md](AGENTS.md)를 따른다. 설계 참조에 따른 내부 규격 반영과 실제 외부 코드 설치·실행·배포 승인을 구별한다. 외부 검토 자료는 운영 호출마다 로딩하지 않는다.
+외부 Skill·도구 후보, 15개 Skill별 재사용 매핑, 라이선스·보안 및 최적화 전문 Skill 교차 검증은 [EXTERNAL_SKILL_REUSE.md](docs/EXTERNAL_SKILL_REUSE.md) §3~7(최적화 §4.1~4.2), 개발 행동 기준은 [AGENTS.md](AGENTS.md)를 따른다. 설계 참조에 따른 내부 규격 반영과 실제 외부 코드 설치·실행·배포 승인을 구별한다. 외부 검토 자료는 운영 호출마다 로딩하지 않는다.
 
 ## 6. Plugin 패키지 및 배포 구조
 
 
 ### 6.1 목표 디렉터리 구조 (05 구조·배포 설계 확정)
 
-구조/버전·배포 정책의 정본은 [PLUGIN_DEPLOYMENT.md](PLUGIN_DEPLOYMENT.md) §1~5이다. 목표 15개 Skill 이름은 §3을 참조하며 실제 구현된 Skill만 노출한다.
+구조/버전·배포 정책의 정본은 [PLUGIN_DEPLOYMENT.md](docs/PLUGIN_DEPLOYMENT.md) §1~5이다. 목표 15개 Skill 이름은 §3을 참조하며 실제 구현된 Skill만 노출한다.
 
 ~~~text
 AI_PROPOSAL_ENGINEERING/
@@ -253,11 +253,11 @@ AI_PROPOSAL_ENGINEERING/
 
 ### 7.1 최초 PoC 최소 실행계약 (G0~G3 실행환경 검증 기준선)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-7-1)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-7-1)의 해당 절(기록 당시 기준).
 
 #### 7.1.1 G0 확정 PoC 시험 대상·기대 결과
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-7-1)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-7-1)의 해당 절(기록 당시 기준).
 
 ### 7.2 정식 요구사항 추출 목표 실행계약 (로드맵 06~09, G4~G5)
 
@@ -334,115 +334,115 @@ G0는 2026-12-08 사용자 확정 완료했고, 사용자 G1 실행 지시에 �
 
 정식 개발 기준 현황: 완료 7개(01~05/10/11; 10/11은 사용자 지정 최소 범위), 부분 완료 4개(06~09), 진행 중 1개(12). 06~09의 기초 구현·환경 검증 및 G0~G3 완료 이력을 유지하며 정식 추출 잔여를 해당 연계 개발에서 처리한다. 이는 작업 항목 상태의 구분이며 공수 진척률 또는 운영 준비 완료율을 뜻하지 않는다.
 
-**현재 다음 작업:** [SKILL_DEVELOPMENT_PLAN.md](SKILL_DEVELOPMENT_PLAN.md) §2.2의 MD·파일 접근 최적화 병행 작업 및 §3의 개별 Skill 개발 순서에 따른다. 첫 신규 Skill은 10-project-context이며 06~09 추출 정식 보완 잔여는 관련 10/20 연계에 필요한 범위에서 처리한다. 별도 보류된 v03은 사용자 착수 지시에 따라 수행한다. 기존 10/11 최소 범위 및 G0~G3 이력과 G4 개선 성과는 유지하며 G5 운영 인수 또는 G6 전체 완료로 승격하지 않는다.
+**현재 다음 작업:** [SKILL_DEVELOPMENT_PLAN.md](docs/SKILL_DEVELOPMENT_PLAN.md) §2.2의 MD·파일 접근 최적화 병행 작업 및 §3의 개별 Skill 개발 순서에 따른다. 첫 신규 Skill은 10-project-context이며 06~09 추출 정식 보완 잔여는 관련 10/20 연계에 필요한 범위에서 처리한다. 별도 보류된 v03은 사용자 착수 지시에 따라 수행한다. 기존 10/11 최소 범위 및 G0~G3 이력과 G4 개선 성과는 유지하며 G5 운영 인수 또는 G6 전체 완료로 승격하지 않는다.
 
 #### 8.0.1 로드맵 04 공통 규격·인터페이스 설계 작업 기록 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-0-1)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-0-1)의 해당 절(기록 당시 기준).
 
 #### 8.0.2 로드맵 05 Plugin 구조·배포방식 확정 기록 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-0-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-0-2)의 해당 절(기록 당시 기준).
 
 #### 8.0.3 정식 업무용 Plugin 개발 전환 결정 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-0-3)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-0-3)의 해당 절(기록 당시 기준).
 
 #### 8.0.4 10/11 최소 범위 종료 및 12 개별 정식 Skill 개발 착수 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-0-4)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-0-4)의 해당 절(기록 당시 기준).
 
 ### 8.1 G1 구현 및 정적 검증 기록 (2026-12-08)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-1)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-1)의 해당 절(기록 당시 기준).
 
 ### 8.2 G2 단독 PoC 실제 실행 검증 기록 (2026-12-08)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
 
 #### 8.2.1 실행 환경·독립성·작업 통제
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
 
 #### 8.2.2 실제 산출물과 시험별 판정
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
 
 #### 8.2.3 정상·예외 Control Total 및 범위
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
 
 #### 8.2.4 발견 사항·최소 보완·재검증 및 효율 관찰
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-2)의 해당 절(기록 당시 기준).
 
 ### 8.3 G3 최초 Plugin 패키징·Marketplace 등록 결과·정적검증 (2026-12-08)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
 
 #### 8.3.1 파일 및 등록 상태
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
 
 #### 8.3.2 실제 정적검증 결과
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-3)의 해당 절(기록 당시 기준).
 
 ### 8.4 G3 설치된 Plugin 실행검증 결과 (2026-12-08)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-4)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-4)의 해당 절(기록 당시 기준).
 
 ### 8.5 G3-1 호환성 보완 및 재패키징 (2026-12-08)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
 
 #### 8.5.1 원인 분석 근거
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
 
 #### 8.5.2 보완 및 실제 검증 결과
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-5)의 해당 절(기록 당시 기준).
 
 ### 8.6 G3-2 설치된 Plugin 0.1.1 재실행 검증 (2026-12-08 15:29 KST)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-6)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-6)의 해당 절(기록 당시 기준).
 
 ### 8.7 G3-3 설치된 Plugin 0.1.1 실행검증 (2026-12-08 KST)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-7)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-7)의 해당 절(기록 당시 기준).
 
 ### 8.8 G4 TESTA·TESTB 독립 QA 기반 품질 개선 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
 
 #### 8.8.1 QA 기준선 직접 확인
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
 
 #### 8.8.2 변경 규칙 및 기존 규칙 영향
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
 
 #### 8.8.3 변경 산출물 및 정적 검증
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-8)의 해당 절(기록 당시 기준).
 
 ### 8.9 G4 1차 개선 회귀 및 2차 품질 개선 (2026-12-09)
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
 
 #### 8.9.1 실제 QA 회귀 기준선
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
 
 #### 8.9.2 2차 품질 개선 규칙 및 변경 파일
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
 
 #### 8.9.3 재설치 및 후속 품질검증 상태
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-8-9)의 해당 절(기록 당시 기준).
 
 ## 9. 출처 및 결정 필요 사항
 
@@ -466,6 +466,6 @@ G0는 2026-12-08 사용자 확정 완료했고, 사용자 G1 실행 지시에 �
 
 ### G0 확정 기록(2026-12-08) 및 후속 검토 사항
 
-상세 원문: [DEVELOPMENT_HISTORY.md](DEVELOPMENT_HISTORY.md#history-g0)의 해당 절(기록 당시 기준).
+상세 원문: [DEVELOPMENT_HISTORY.md](docs/DEVELOPMENT_HISTORY.md#history-g0)의 해당 절(기록 당시 기준).
 
 현행 개발 상태는 §8 및 §8.0, 문서별 권위는 상단 탐색표를 따른다.

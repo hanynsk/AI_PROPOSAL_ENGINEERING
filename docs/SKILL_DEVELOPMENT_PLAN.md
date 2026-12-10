@@ -1,7 +1,7 @@
 # 정식 Skill 순차 개발 계획 — 최소 비교검증·공통 보완 및 개발 순서
 
 - 작성일: 2026-12-09 / 로드맵 10·11 최소 작업 완료 및 12 착수 기준
-- 기준: [README.md](README.md) §3·§4·§8.0, [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md), [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md), [PLUGIN_DEPLOYMENT.md](PLUGIN_DEPLOYMENT.md), [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md).
+- 기준: [README.md](../README.md) §3·§4·§8.0, [SKILL_COMMON_CONTRACT.md](SKILL_COMMON_CONTRACT.md), [WORKFLOW_RULE_MAPPING.md](WORKFLOW_RULE_MAPPING.md), [PLUGIN_DEPLOYMENT.md](PLUGIN_DEPLOYMENT.md), [EXTERNAL_SKILL_REUSE.md](EXTERNAL_SKILL_REUSE.md).
 - 사용자 요청에 따라 10·11은 기존 확보 자료의 최소 비교와 공통 개선 원칙 정리에 한정하여 완료하고, 12의 개별 Skill 정식 개발을 순차 진행한다. 설계 범위의 종료와 미검증 업무/운영 성능의 완료는 구별한다. 기존 20-requirement-extraction의 정식 보완/업무 인수 잔여(06~09) 및 별도 보류된 v03은 자체 작업으로 유지하고, 다른 Skill의 개발 전체를 차단하지 않는다. 실제 해당 데이터의 확정 인계 시에는 정식 필수 Gate를 충족해야 한다.
 - 개발 전용 문서. 실제 사업 Root·설치 패키지에 복제하지 않는다.
 
@@ -76,12 +76,13 @@
 | 4-1 | 외부 최적화 전문 Skill 기반 교차 검증 | 완료(설계/정적) | 외부 재사용 §4.2: OPT-01~12 판정(유지 5/보완 5/비적용 2), 실제 진입 문서 크기·이름/description·로컬 링크 점검. 공통계약 §7 보완. 설치/운영 회귀·외부 전수 감사 미수행 |
 | 5 | README·개발 MD 역할 및 중복 최적화 | 완료(구조/정적) | README 진입 및 현재 상태 유지, 상세 이력을 DEVELOPMENT_HISTORY.md에 무손실 이관·중복 규격을 소유 문서로 연결(§2.3/OPT-09) |
 | 5-1 | 파일 버전관리 및 Archive 정책 경량화 | 완료(설계/정적) | 개발 수동 Git 정책·사업 Current/증거 보존·선택적 Archive·최소 영향 QA·중복 관리 제외(§2.4). Git 초기화는 별도 Codex; 운영 이관·실효 검증은 8~9 및 개별 개발 |
+| 5-2 | 개발 저장소 Root 구조 정리 | 완료(구조/정적) | README/AGENTS Root 유지, 개발 문서 6개 `docs/` 이동·상대경로 정합화, 운영 Plugin·tests·등록 파일 불변 |
 | 6 | MD 정밀 조회 도구 적용·검증 | 미착수 | 먼저 기존 도구로 최소 기능 검증, 외부 설치·실행은 별도 승인 |
 | 7 | 문서 참조·ID·무결성 검증 | 미착수 | 정상/대표 예외·경계·증분 검증 |
 | 8 | 동일 업무 효율/품질 비교 | 미착수 | 공통계약 §7 지표 및 업무 근거/필수 QA 동등성·실제 측정 한계 |
 | 9 | 공통 운영 계약 이관 | 미착수 | 실효성 확인된 규칙만 이관, 운영 산출물/패키지·회귀·릴리스 검증 |
 
-4-1에서는 외부 Skill/도구 설치, AGENTS/README 구조 수정, 운영 Plugin 파일 수정, 사업/참조 프로젝트 변경을 수행하지 않았다. 작업 5 및 5-1 수행 결과는 §2.3~2.4, 다음 실행 범위는 작업 6이다.
+4-1에서는 외부 Skill/도구 설치, AGENTS/README 구조 수정, 운영 Plugin 파일 수정, 사업/참조 프로젝트 변경을 수행하지 않았다. 작업 5 및 5-1 수행 결과는 §2.3~2.4, 5-2는 기존 개발 문서 이동·참조 정합화만 수행하고 신규 관리 문서·Gate는 추가하지 않았다. 다음 실행 범위는 작업 6이다.
 
 ### 2.3 MD 구조 및 중복 최적화 결과 (2026-12-10, 작업 5)
 
