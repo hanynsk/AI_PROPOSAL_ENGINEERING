@@ -84,16 +84,16 @@
 | 후보 및 공식 출처 | 재사용 방식·적용 범위 | 기대 효과 | 결정 및 실제 도입 전 확인 |
 |---|---|---|---|
 | [Agent Skills 표준](https://agentskills.io/specification), [Codex AGENTS.md](https://developers.openai.com/codex/guides/agents-md) | 설계 참조; 짧은 진입점·필요할 때만 상세 참조 | 불필요한 규칙 로딩 감소 | 기존 구조에 적용. SKILL.md 500라인/약 5,000 토큰 권고, Codex 문서 자동 로딩 한도와 운영 호스트 차이 유의 |
-| 로컬 PowerShell/Python (기존 호스트) | 직접 활용; 목록/목차·ID/절 탐색, 메타데이터·해시·대사 | 별도 설치 없이 반환량·반복 호출 통제 | 우선 적용. Python 3.12.10 확인. 지속 인덱스 없이 시작 |
-| [markdown-search Skill / MCP](https://github.com/ofershap/mcp-server-markdown/tree/main/skills/markdown-search), [서버](https://github.com/ofershap/mcp-server-markdown) | 설계 참조, 직접 활용 후보; 목차·절·텍스트 탐색 | 문서 구조에 따른 정밀 조회 | MIT 표기. npm/허용 Root·재귀 검색/동명 제목·한국어·절 경계·결과 제한·Codex 실행 검증 후 승인. 설치 미실행 |
-| [QMD Skill](https://github.com/tobi/qmd/tree/main/skills/qmd), [QMD](https://github.com/tobi/qmd) | 대규모 MD 검색 도구 후보; 로컬 BM25/벡터·재순위화·컬렉션 검색 | 명확한 ID가 없는 문서 탐색 | Node 22+ 요구; 현 Node 24.19.0. 모델·초기 다운로드·영구 인덱스 격리·한국어 Recall/오탐·갱신 검증 필요. 현 시점 보류 |
+| 로컬 PowerShell/Python (기존 호스트) | 직접 활용; 목록/목차·ID/절 탐색, 메타데이터·해시·대사 | 별도 설치 없이 반환량·반복 호출 통제 | 기본 채택. Work PowerShell 7.6.9/Python 3.12.10 실행 및 실제 절/ID 조회 확인(개발계획 §2.5); 지속 인덱스 불필요 |
+| [markdown-search Skill / MCP](https://github.com/ofershap/mcp-server-markdown/tree/main/skills/markdown-search), [서버](https://github.com/ofershap/mcp-server-markdown) | 설계 참조, 직접 활용 후보; 목차·절·텍스트 탐색 | 문서 구조에 따른 정밀 조회 | 설계 참조 유지. 현 Work 미노출; Codex 로컬 STDIO 공식 지원, 실제 서버는 미설치/미실행. 도입 필요 시 버전·MIT/의존성·허용 Root·중복 제목·한국어·결과 제한 검증 및 승인 |
+| [QMD Skill](https://github.com/tobi/qmd/tree/main/skills/qmd), [QMD](https://github.com/tobi/qmd) | 대규모 MD 검색 도구 후보; 로컬 BM25/벡터·재순위화·컬렉션 검색 | 명확한 ID가 없는 문서 탐색 | Node 22+ 요구; Work Node 24.19.0, QMD 미설치. 모델·초기 다운로드·영구 인덱스 격리·한국어 Recall/오탐·갱신 검증 필요. 현 시점 보류 |
 | [Context Mode](https://github.com/mksglu/context-mode) | 설계 참조; 큰 도구 결과를 로컬 FTS5로 검색 및 재사용 | 대용량 결과/컨텍스트 압축 | ELv2·Hook/자동 저장·호스트 설정 변경·Gateway 분리·사업 격리 검토 필요. 외부 코드/Hook 설치 보류. 원문 대조 결과를 누락시키는 자동 압축 금지 |
 | [RTK](https://github.com/rtk-ai/rtk) | CLI 출력 축소 후보; 개발 로그·반복 명령 | 로그 반환량 감소 | 원문/QA 필수 증거는 무손실 반환 필요; 필터 차이·Windows·Hook 검증 후 별도 판단. 현 시점 보류 |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | 직접 활용 후보; 정확 ID·문구·행 위치 검색 | 대규모 파일 탐색 속도 개선 | 현재 PATH 미확인, 기존 PowerShell/Python으로 대체 가능. 설치 미실행 |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | 직접 활용 후보; 정확 ID·문구·행 위치 검색 | 대규모 파일 탐색 속도 개선 | 선택 활용. Work PATH 미등록이나 기존 Codex 확장 내장 rg 15.2.0 직접 실행·정확 ID/한국어 행 검색 일치 확인(개발계획 §2.5). 미가용 시 PowerShell/Python; 별도 설치/경로 고정 없음 |
 | [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), [lychee](https://github.com/lycheeverse/lychee), [Marksman](https://github.com/artempyanykh/marksman) | 보조 검증·편집 탐색 후보; 문법/링크/참조 | MD 구조 및 참조 오류 방지 | 기존 업무 ID/Ref/권위 검증을 대체하지 않음. 내부 링크 위주 오프라인 검사·자동 수정 금지·외부 URL 통신 검토. 설치 미실행 |
 | [Code Review Graph](https://github.com/tirth8205/code-review-graph) | 기존 코드 도구 직접 활용(코드 변경 시); MD 그래프 전환은 별도 검토 | 코드 의존성/영향 분석 | 현재 MCP 도구 노출 확인. MD 논리 Ref·원문 범위·Current/QA 관계까지 보장하지 않으므로 MD 기본 탐색으로 강제하지 않음 |
 
-AutoML PoC의 AGENTS.md·specs/index.md·docs-config/spec-policy.yml·scripts/check-spec.ps1(읽기 전용)에서 정본/선택 조회/Health/링크·ID 검사/증분 검증 방법을 참고했다. 실제 MD 검색 서버/CLI는 설치·실행하지 않았으며 공개 설명과 Skill 소스의 기능을 비교한 단계다. 자체 경량 조회가 충족하지 못하는 측정된 요구가 있을 때 후보의 버전·라이선스·통신·설치·영향 범위를 재검토하고 승인한다.
+AutoML PoC의 AGENTS.md·specs/index.md·docs-config/spec-policy.yml·scripts/check-spec.ps1(읽기 전용)에서 정본/선택 조회/Health/링크·ID 검사/증분 검증 방법을 참고했다. 초기 검토에서는 별도 MD 검색 서버/CLI를 설치·실행하지 않고 공개 설명과 Skill 소스를 비교했다. 작업 6에서 기존 호스트 도구 및 Codex 내장 rg의 직접 실행은 검증했으며 신규 외부 도구 설치는 하지 않았다. 자체 경량 조회가 충족하지 못하는 측정된 요구가 있을 때 후보의 버전·라이선스·통신·설치·영향 범위를 재검토하고 승인한다.
 
 ### 4.2 외부 최적화 전문 Skill 교차 검증 (2026-12-10, 작업 4-1)
 
